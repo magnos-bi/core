@@ -14,6 +14,13 @@ import os
 import re
 import sys
 
+# UTF-8 en stdio SIEMPRE (Windows arranca en cp1252 y un emoji mata el hook en silencio).
+for _s in ("stdout", "stderr"):
+    try:
+        getattr(sys, _s).reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 
 def main():
     proyecto = os.environ.get("CLAUDE_PROJECT_DIR", "") or os.getcwd()

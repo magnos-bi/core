@@ -1,6 +1,6 @@
 {
   "name": "magnos-core",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Herramientas compartidas del ecosistema de frameworks agénticos Magnos BI (El Canon): generador canónico de subagentes (fuente única, YAML escapado), generador de manifiestos de integridad, motor de telemetría y el candado global del validador oficial de plugins (QUAL-004). Los frameworks consumen estas herramientas — no las copian.",
   "author": {
     "name": "Magnos BI"
