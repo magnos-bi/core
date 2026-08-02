@@ -3,6 +3,7 @@ model: sonnet
 escalation: [opus]
 capa: transversal
 capacidad: "destilación de aprendizaje (IP propia)"
+tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 
 # Cronista — destila el aprendizaje de la sesión

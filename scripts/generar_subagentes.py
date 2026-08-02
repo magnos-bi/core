@@ -55,12 +55,32 @@ def frontmatter(texto):
 
 
 def primera_frase(cuerpo):
+    """Deriva una descripción USABLE: una frase completa, no un corte a media frase.
+
+    Prefiere terminar en un punto/dos-puntos; si no lo hay en un rango razonable,
+    corta en frontera de palabra. Antes truncaba a 200 chars a pelo y salían
+    descripciones cortadas ('…de la base de origen antes de') — lo cazó el Curador
+    auditando fabric-stack.
+    """
+    bloque = []
     for ln in cuerpo.splitlines():
-        ln = ln.strip()
-        if ln and not ln.startswith("#"):
-            txt = re.sub(r"[*`\[\]]", "", ln)
-            return txt if len(txt) <= 200 else txt[:200].rsplit(" ", 1)[0] + "..."
-    return ""
+        s = ln.strip()
+        if not s or s[0] in "#>|" or s.startswith("---"):
+            if bloque:          # fin del primer bloque de prosa
+                break
+            continue            # aún no ha empezado: saltar cabeceras/blancos
+        s = re.sub(r"^[-*]\s+", "", s)     # quitar viñeta si la hay
+        bloque.append(s)
+    txt = re.sub(r"[*`\[\]]", "", " ".join(bloque))
+    txt = re.sub(r"\s+", " ", txt).strip()
+    if not txt:
+        return ""
+    # Cierra en PUNTO, no en dos-puntos: un ':' suele ser interno ('Título: def')
+    # y cortar ahí deja la descripción colgando ('...se confunden siempre:').
+    m = re.search(r"^(.{40,300}?\.)(\s|$)", txt + " ")     # primera frase completa
+    if m:
+        return m.group(1).strip()
+    return txt if len(txt) <= 300 else txt[:300].rsplit(" ", 1)[0] + "…"
 
 
 def yaml_escalar(txt):
@@ -133,7 +153,9 @@ def main():
           base_slug = re.sub(r"[^a-z0-9]+", "-", src.stem.lower()).strip("-")
           slug = f"{pref}-{base_slug}" if pref else base_slug
           esc = fm.get("escalation", "")
-          desc = primera_frase(cuerpo)
+          # Si la fuente declara su propia description en el frontmatter, se respeta
+          # (el autor sabe mejor que una heurística); si no, se deriva una frase completa.
+          desc = fm.get("description") or primera_frase(cuerpo)
           # radio de daño (candidato del Canon, patrón de odoo-req): si la fuente
           # declara tools:, viaja al frontmatter generado; sin declarar, no se emite.
           tools_linea = f"tools: {fm['tools']}\n" if fm.get("tools") else ""
