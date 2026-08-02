@@ -134,11 +134,14 @@ def main():
           slug = f"{pref}-{base_slug}" if pref else base_slug
           esc = fm.get("escalation", "")
           desc = primera_frase(cuerpo)
+          # radio de daño (candidato del Canon, patrón de odoo-req): si la fuente
+          # declara tools:, viaja al frontmatter generado; sin declarar, no se emite.
+          tools_linea = f"tools: {fm['tools']}\n" if fm.get("tools") else ""
 
           contenido = f"""---
 name: {slug}
 description: {yaml_escalar(desc)}
-model: {tier}
+{tools_linea}model: {tier}
 ---
 
 # {src.stem} (tier {tier}{f' · escala a {esc}' if esc else ''})
@@ -162,7 +165,7 @@ cierra por tarea (P82).
               contenido = f"""---
 name: {slug}
 description: {yaml_escalar(desc)}
-model: {tier}
+{tools_linea}model: {tier}
 ---
 
 {cuerpo.strip()}
