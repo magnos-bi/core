@@ -83,7 +83,7 @@ def main():
                          "pbi-stack/agente/03_agentes)")
     ap.add_argument("--extra", metavar="DIR", action="append", default=None,
                     help="Carpetas de agentes TRANSVERSALES que se registran en TODOS los "
-                         "repos (p.ej. AI_BI/_tools/agentes con el cronista). Conservan su "
+                         "repos (default: core/_transversal/agentes, donde vive el cronista). Conservan su "
                          "nombre sin prefijo, porque son los mismos en todas partes.")
     ap.add_argument("--prefijo", default="req",
                     help="Prefijo del nombre del subagente (req, aud, cog...). Evita "
