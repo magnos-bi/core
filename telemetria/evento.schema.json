@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evento de telemetría — frameworks agénticos BI",
+  "description": "Una línea JSONL por evento. Lo escriben los agentes (vía telemetria.py log) en cada hito medible. Contrato-como-frontera: el resumen solo consume lo que cumple este schema.",
+  "type": "object",
+  "required": ["ts", "requerimiento", "tipo"],
+  "properties": {
+    "ts":            {"type": "string", "format": "date-time", "description": "UTC ISO-8601. Lo pone telemetria.py, no el agente."},
+    "requerimiento": {"type": "string", "description": "Slug del requerimiento/informe. Ej: 2026-07_gestion-diaria, S103"},
+    "framework":     {"type": "string", "enum": ["requerimientos", "cognos2pbi", "auditorias", "otro"]},
+    "agente":        {"type": "string", "description": "Quién generó el evento. Ej: 08_medidas_dax, data-viz, humano"},
+    "tipo": {
+      "type": "string",
+      "enum": ["intervencion_humana", "escalada", "gate", "error_detectado", "correccion", "hito"],
+      "description": "intervencion_humana = el humano corrigió/redirigió (la métrica reina). escalada = subida de tier (ADR-001). gate = resultado de un gate. error_detectado = hallazgo de validador o verificador. correccion = fix aplicado por agente. hito = inicio/fin de bloque o requerimiento."
+    },
+    "gate":          {"type": "string", "description": "G0|G1|G2|G3|GATE_MAPEO|GATE_A|GATE_0... si aplica"},
+    "regla":         {"type": "string", "description": "Regla que disparó (E2, W3, S6, patrón 21...). Permite el ranking de errores por tipo."},
+    "causa":         {"type": "string", "description": "Texto corto: por qué. Ej: 'spec Deneb no compilaba', 'cardinalidad invertida'"},
+    "tier_de":       {"type": "string", "enum": ["script", "haiku", "sonnet", "opus", "humano"]},
+    "tier_a":        {"type": "string", "enum": ["script", "haiku", "sonnet", "opus", "humano"]},
+    "resultado":     {"type": "string", "enum": ["aprobado", "rechazado", "corregido", "pendiente", "inicio", "fin"]},
+    "intento":       {"type": "integer", "minimum": 1, "description": "Nº de intento del mismo gate/tarea. Detecta iteración ciega."},
+    "detalle":       {"type": "string"}
+  },
+  "additionalProperties": false
+}
