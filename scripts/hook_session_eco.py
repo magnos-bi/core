@@ -38,9 +38,20 @@ def main():
                 version = m.group(1)
     except Exception:
         pass
-    print(f"[magnos-core] Sesión dentro del ecosistema (Canon v{version}). "
-          f"Gobernanza: /canon:auditar <fm> · las desviaciones se declaran en "
-          f".canon/deviations.md · los casos llevan .canon/caso.md.")
+    # JSON de hook: systemMessage se MUESTRA al humano; additionalContext va al agente.
+    # (El stdout plano de SessionStart solo alimenta el contexto — invisible en pantalla.)
+    import json
+    print(json.dumps({
+        "systemMessage": f"🏛️ magnos-bi · Canon v{version} · /canon:auditar <fm> para conformidad",
+        "hookSpecificOutput": {
+            "hookEventName": "SessionStart",
+            "additionalContext": (
+                f"[magnos-core] Sesión dentro del ecosistema magnos-bi (Canon v{version}). "
+                "Gobernanza: el Canon vive en canon/CANON.md; auditoría de conformidad con "
+                "/canon:auditar <fm>; las desviaciones se declaran en .canon/deviations.md "
+                "de cada framework; los casos llevan .canon/caso.md declarando su motor."),
+        },
+    }, ensure_ascii=False))
     return 0
 
 
