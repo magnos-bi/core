@@ -20,6 +20,16 @@
           }
         ]
       }
+    ],
+    "CwdChanged": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py \"${CLAUDE_PLUGIN_ROOT}/scripts/hook_session_eco.py\""
+          }
+        ]
+      }
     ]
   }
 }

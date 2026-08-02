@@ -23,7 +23,15 @@ for _s in ("stdout", "stderr"):
 
 
 def main():
-    proyecto = os.environ.get("CLAUDE_PROJECT_DIR", "") or os.getcwd()
+    # El cwd fiable viene en el payload JSON del hook (SessionStart y CwdChanged lo traen);
+    # CLAUDE_PROJECT_DIR puede quedarse en el proyecto inicial si el humano hizo cd después.
+    proyecto = ""
+    try:
+        import json as _json
+        proyecto = (_json.load(sys.stdin) or {}).get("cwd", "")
+    except Exception:
+        pass
+    proyecto = proyecto or os.environ.get("CLAUDE_PROJECT_DIR", "") or os.getcwd()
     raiz = None
     p = os.path.abspath(proyecto)
     for _ in range(4):  # el proyecto puede ser la raíz, un motor o un caso (casos/<x>)
