@@ -159,11 +159,14 @@ def main():
           # radio de daño (candidato del Canon, patrón de odoo-req): si la fuente
           # declara tools:, viaja al frontmatter generado; sin declarar, no se emite.
           tools_linea = f"tools: {fm['tools']}\n" if fm.get("tools") else ""
+          # skills: (campo oficial, soportado en plugins) — precarga reglas/knowledge en
+          # el contexto del agente al arrancar. Si la fuente lo declara, viaja verbatim.
+          skills_linea = f"skills: {fm['skills']}\n" if fm.get("skills") else ""
 
           contenido = f"""---
 name: {slug}
 description: {yaml_escalar(desc)}
-{tools_linea}model: {tier}
+{tools_linea}{skills_linea}model: {tier}
 ---
 
 # {src.stem} (tier {tier}{f' · escala a {esc}' if esc else ''})
@@ -187,7 +190,7 @@ cierra por tarea (P82).
               contenido = f"""---
 name: {slug}
 description: {yaml_escalar(desc)}
-{tools_linea}model: {tier}
+{tools_linea}{skills_linea}model: {tier}
 ---
 
 {cuerpo.strip()}
