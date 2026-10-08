@@ -9,11 +9,10 @@ triplicada (CAS-12) y el candado del validador oficial presente en uno solo (CAS
 
 | Herramienta | Qué es | Cómo se consume |
 |---|---|---|
-| `scripts/generar_subagentes.py` | Generador **canónico** de subagentes (frontmatter YAML siempre escapado; modos puntero/`--inline`; `--dir`, `--origen`, `--prefijo`) | Dev-time, por ruta hermana: `py core/scripts/generar_subagentes.py <repo> --origen <agentes/> [--inline --dir agents --prefijo ""]` |
+| ~~`scripts/generar_subagentes.py`~~ | **RETIRADO** (2026-08-04, CANON-STRUCT-001 v2.0): los `agents/*.md` son autocontenidos y se editan directo — no hay paso de generación. Archivado en `_cuarentena/2026-08-04-colapso-doble-folder/`. | — |
 | `scripts/generar_manifiesto.py` | Manifiesto de integridad (sha256) para el Candado C | `py core/scripts/generar_manifiesto.py <raiz-del-framework> [salida.json]` |
 | `scripts/hook_plugin_valida.py` | Candado global `QUAL-004`: tras cada Write/Edit sobre un componente de plugin, ejecuta `claude plugin validate` y **bloquea** si no parsea | **Runtime, global**: lo cablea `hooks/hooks.json` de este plugin — instalado, protege TODOS los plugins del ecosistema. Autolimitado: no interviene fuera de árboles de plugin |
 | `telemetria/telemetria.py` + `evento.schema.json` | Motor de telemetría (`PROC-001`). Los **eventos** viven en el repo de cada proyecto (`--base`); aquí vive solo el **motor** | `py core/telemetria/telemetria.py log --base <repo> ...` |
-| `_transversal/agentes/cronista.md` | Agente transversal compartido (mismo en todos los repos) | Lo inyecta el generador (default `--extra`) |
 
 ## Doctrina de consumo (resuelve la tensión STRUCT-001 ↔ STRUCT-006)
 

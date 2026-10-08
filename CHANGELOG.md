@@ -1,4 +1,9 @@
 # Changelog — magnos-core
+## 0.2.6 (2026-10-08)
+- **Retirada del `cronista`** (ADR-006 de cognos-pbi): se borra `_transversal/agentes/cronista.md` y
+  la carpeta `_transversal/`; fuera de `README.md`. `canon/scripts/verificar_referencias.py` deja de
+  tratarlo como stem.
+
 ## 0.2.5 (2026-08-04)
 - Generador: passthrough del campo skills: al frontmatter generado (como tools:). Habilita enganchar reglas/knowledge a los agentes por preload.
 ## 0.2.4 (2026-08-02)
