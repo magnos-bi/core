@@ -10,7 +10,7 @@ magnos-core = tener el RAG, sin editar configuración de usuario a mano.
 
 Este lanzador localiza pbi-core y ejecuta el servidor real. Orden de resolución:
   1. Variable de entorno PBI_CORE_ROOT (para máquinas con otra disposición).
-  2. Ruta por defecto del ecosistema: C:/Users/PC/Documents/magnos-bi/pbi-core
+  2. Ruta por defecto del ecosistema: <raiz-del-ecosistema>/pbi-core
 
 Uso:  py lanzar_reglas_bi.py [--dry-run]   (--dry-run: imprime la ruta resuelta y sale)
 """
@@ -20,7 +20,7 @@ import sys
 
 CANDIDATOS = [
     os.environ.get("PBI_CORE_ROOT", ""),
-    r"C:/Users/PC/Documents/magnos-bi/pbi-core",
+    os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "pbi-core"),
 ]
 
 

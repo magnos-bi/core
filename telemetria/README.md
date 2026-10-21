@@ -8,7 +8,7 @@ Compartida por los tres frameworks (`requerimientos`, `Framework_Cognos2PBI`, `A
 
 ```bash
 py telemetria.py --base "C:/.../S103/eventos.jsonl" --base "C:/.../requerimientos/telemetria/eventos.jsonl" resumen
-py telemetria.py --base "C:/Users/PC/Documents/AI_BI/**/eventos.jsonl" resumen   # todo el parque
+py telemetria.py --base "<raiz-del-ecosistema>/**/eventos.jsonl" resumen   # todo el parque
 ```
 
 Sin `--base`, usa `eventos.jsonl` junto al script (modo simple, un solo proyecto activo).

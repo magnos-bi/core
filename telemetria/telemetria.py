@@ -47,12 +47,20 @@ EXIGEN_PATRON = {"correccion", "error_detectado"}
 _AIBI = Path(__file__).resolve().parents[2]              # …/magnos-bi (raiz del ecosistema)
 PATRONES_POR_FRAMEWORK = {
     "requerimientos": _AIBI / "pbi-stack" / "normas" / "patrones.md",
-    "cognos2pbi": _AIBI / "pbi-stack" / "normas" / "patrones.md",
+    "cognos2pbi": _AIBI / "cognos-pbi" / "normas" / "patrones.md",   # antes apuntaba a pbi-stack: cognos-pbi no podia citar sus patrones (S103_02, 20/10)
     "auditorias": _AIBI / "auditorias-bi" / "normas" / "patrones.md",
 }
 
 
 # ---------------------------------------------------------------- log
+
+# Consola Windows en cp1252: los símbolos del log (✔ · ▲) rompían el registro (S103_02, 2026-10-20)
+for _s in ("stdout", "stderr"):
+    try:
+        getattr(sys, _s).reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 def _exigir_patron(args):
     """Candado A: correccion/error_detectado exigen --patron y que exista en patrones.md."""
     if args.tipo not in EXIGEN_PATRON:

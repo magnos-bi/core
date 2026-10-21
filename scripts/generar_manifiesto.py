@@ -15,7 +15,7 @@ documentación de gobierno y contratos + scripts del framework. Se EXCLUYE lo
 que no se lee sino que se consulta/ejecuta: las bibliotecas .jsonl de reglas
 (se consultan por el MCP reglas-bi, no se leen enteras), binarios, cachés.
 
-Uso:  py generar_manifiesto.py [salida.json]   (default: agente/MANIFIESTO.json)
+Uso:  py generar_manifiesto.py <raiz-del-framework> [salida.json]   (default: <raiz>/MANIFIESTO.json)
 Exit: 0 siempre (herramienta de generación).
 """
 import hashlib
@@ -69,7 +69,9 @@ def main():
     RAIZ = Path(sys.argv[1]).resolve()
     if not RAIZ.is_dir():
         sys.exit(f"no existe la raiz del framework: {RAIZ}")
-    salida = Path(sys.argv[2]) if len(sys.argv) > 2 else RAIZ / "agente" / "MANIFIESTO.json"
+    # default v2.0: el manifiesto vive en la RAÍZ del framework (anatomía plana,
+    # CANON-STRUCT-004); el viejo default `agente/MANIFIESTO.json` era ruta enterrada
+    salida = Path(sys.argv[2]) if len(sys.argv) > 2 else RAIZ / "MANIFIESTO.json"
     ficheros = []
     for p in sorted(RAIZ.rglob("*")):
         if p.is_file() and incluir(p):

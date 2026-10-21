@@ -1,4 +1,11 @@
 # Changelog — magnos-core
+## 0.2.9 (2026-10-20)
+- `telemetria.py`: el Candado A del framework `cognos2pbi` valida contra `cognos-pbi/normas/patrones.md` (apuntaba a pbi-stack: ninguna corrección de cognos-pbi podía citar su patrón). Formato aceptado: el nombre tal como aparece en el fichero (`P86`, `PATRÓN 43`).
+## 0.2.8 (2026-10-20)
+- `telemetria.py` fuerza UTF-8 en stdout/stderr: en consola Windows (cp1252) el `✔` del log hacía fallar el registro del evento (S103_02).
+## 0.2.7 (2026-10-18)
+- **+`scripts/motor_del_caso.py`** (`motor_de(ruta)`): fuente única de CANON-BEHAV-004 — de qué motor es una ruta según el `.canon/caso.md` más cercano. Los hooks de los plugins llevan una copia literal porque la copia instalada no ve `core`.
+
 ## 0.2.6 (2026-10-08)
 - **Retirada del `cronista`** (ADR-006 de cognos-pbi): se borra `_transversal/agentes/cronista.md` y
   la carpeta `_transversal/`; fuera de `README.md`. `canon/scripts/verificar_referencias.py` deja de
