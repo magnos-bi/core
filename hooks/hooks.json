@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "py \"${CLAUDE_PLUGIN_ROOT}/scripts/hook_session_eco.py\""
+            "command": "py -3.12 \"${CLAUDE_PLUGIN_ROOT}/scripts/hook_session_eco.py\""
           }
         ]
       }
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "py \"${CLAUDE_PLUGIN_ROOT}/scripts/hook_plugin_valida.py\""
+            "command": "py -3.12 \"${CLAUDE_PLUGIN_ROOT}/scripts/hook_plugin_valida.py\""
           }
         ]
       }
@@ -26,7 +26,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "py \"${CLAUDE_PLUGIN_ROOT}/scripts/hook_session_eco.py\""
+            "command": "py -3.12 \"${CLAUDE_PLUGIN_ROOT}/scripts/hook_session_eco.py\""
           }
         ]
       }

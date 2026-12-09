@@ -2,6 +2,9 @@
   "reglas-bi": {
     "type": "stdio",
     "command": "py",
-    "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/lanzar_reglas_bi.py"]
+    "args": [
+      "-3.12",
+      "${CLAUDE_PLUGIN_ROOT}/scripts/lanzar_reglas_bi.py"
+    ]
   }
 }
